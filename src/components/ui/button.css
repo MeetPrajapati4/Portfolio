@@ -68,7 +68,7 @@
 .btn-outline:hover {
     background-color: hsl(var(--accent));
     color: hsl(var(--accent-foreground));
-    border-color: hsl(var(--accent-foreground) / 0.2);
+    border-color: hsla(var(--accent-foreground), 0.2);
 }
 
 .btn-secondary {

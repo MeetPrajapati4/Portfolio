@@ -14,7 +14,7 @@ const projects = [
     tech: ["React", "TypeScript", "TailwindCSS", "Gemini API", "FastAPI", "Vector DB"],
     live: "",
     repo: "https://github.com/MeetPrajapati4/AskiFy_AI",
-    image: "/projects/askify.webp",
+    image: "/projects/askify.jpg",
     accent: "#00f2ff",
     badge: "NEW FLAGSHIP",
     architecture: [
@@ -30,7 +30,7 @@ const projects = [
     tech: ["ReactJs", "TailwindCss", "Gemini", "Firebase"],
     live: "https://devv-spark.vercel.app",
     repo: "https://github.com/MeetPrajapati4/DevvSpark",
-    image: "/projects/devvspark.webp",
+    image: "/projects/devvspark.jpg",
     accent: "#ba9eff",
     badge: "LIVE DEMO",
     architecture: [
@@ -46,7 +46,7 @@ const projects = [
     tech: ["PHP", "JavaScript", "MySQL", "TailwindCSS"],
     live: "",
     repo: "https://github.com/MeetPrajapati4/Music4U",
-    image: "/projects/music4u.webp",
+    image: "/projects/music4u.jpg",
     accent: "#ec4899",
     badge: "FULL STACK",
     architecture: [
@@ -62,7 +62,7 @@ const projects = [
     tech: ["ReactJs", "TailwindCss", "OpenAI", "Cloudinary"],
     live: "",
     repo: "https://github.com/MeetPrajapati4",
-    image: "/projects/caption_generator.webp",
+    image: "/projects/caption_generator.jpg",
     accent: "#38bdf8",
     badge: "AI AUTOMATION",
     architecture: [
@@ -102,12 +102,9 @@ export function Projects() {
                 <div className="project-banner-box">
                   <img
                     src={project.image}
-                    alt={`${project.title} project preview`}
-                    width="1376"
-                    height="768"
+                    alt={project.title}
                     className="project-cover-img"
                     loading="lazy"
-                    decoding="async"
                   />
                   <div className="project-banner-overlay" />
                   <span

@@ -47,8 +47,8 @@ export function SmoothScroll({ children }) {
       root
       autoRaf={false}
       options={{
-        // Lenis uses lerp; a duration here is ignored and misleading.
-        lerp: 0.09,
+        duration: 1.4,
+        lerp: 0.08,
         smoothWheel: true,
         wheelMultiplier: 0.95,
         touchMultiplier: 1.6,

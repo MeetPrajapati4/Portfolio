@@ -38,11 +38,8 @@ export function About() {
             <SpotlightCard className="about-photo-card" spotlightColor="rgba(255, 255, 255, 0.06)">
               <div className="about-photo-wrapper">
                 <img
-                  src="/profile/mit-portrait-suit.webp"
+                  src="/profile/mit-portrait-suit.png"
                   alt="Mit Chadotara - Full Stack & AI Developer"
-                  width="448"
-                  height="591"
-                  decoding="async"
                   className="about-profile-image"
                 />
                 <div className="about-photo-badge">

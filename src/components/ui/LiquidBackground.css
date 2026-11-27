@@ -10,7 +10,7 @@
     position: absolute;
     inset: 0;
     transition: background-color 0.3s;
-    background-color: hsl(var(--background) / 0.8);
+    background-color: hsla(var(--background), 0.8);
     backdrop-filter: blur(120px);
 }
 

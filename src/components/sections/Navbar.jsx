@@ -27,7 +27,7 @@ const navLinks = [
   { id: "contact", index: "05", name: "Contact", href: "#contact" },
 ];
 
-export function Navbar({ customLogoSrc = "/Logo.webp" }) {
+export function Navbar({ customLogoSrc = "/Logo.png" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -35,46 +35,26 @@ export function Navbar({ customLogoSrc = "/Logo.webp" }) {
   const [currentTime, setCurrentTime] = useState("");
   const lenis = useLenis();
 
-  // Live IST clock — only ticks while the telemetry pill is actually visible.
+  // Dynamic live clock for studio telemetry (IST time)
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 1320px)");
-    let interval = null;
-
     const updateClock = () => {
       const now = new Date();
+      const options = {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      };
       try {
-        setCurrentTime(
-          new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Kolkata",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false,
-          }).format(now)
-        );
+        setCurrentTime(new Intl.DateTimeFormat("en-GB", options).format(now));
       } catch {
         setCurrentTime(now.toLocaleTimeString());
       }
     };
-
-    const sync = () => {
-      if (query.matches) {
-        if (!interval) {
-          updateClock();
-          interval = setInterval(updateClock, 1000);
-        }
-      } else if (interval) {
-        clearInterval(interval);
-        interval = null;
-      }
-    };
-
-    sync();
-    query.addEventListener?.("change", sync);
-    return () => {
-      if (interval) clearInterval(interval);
-      query.removeEventListener?.("change", sync);
-    };
+    updateClock();
+    const interval = setInterval(updateClock, 1000);
+    return () => clearInterval(interval);
   }, []);
 
   // Track scroll position to morph header from edge horizon to elevated floating deck
@@ -138,17 +118,15 @@ export function Navbar({ customLogoSrc = "/Logo.webp" }) {
     setIsOpen(false);
   };
 
-  // Lock body scroll and support keyboard dismissal when the menu is open
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (!isOpen) return;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setIsOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen]);
 
@@ -170,9 +148,7 @@ export function Navbar({ customLogoSrc = "/Logo.webp" }) {
               <div className="horizon-monogram-frame">
                 <img
                   src={customLogoSrc}
-                  alt="Mit Chadotara monogram"
-                  width="42"
-                  height="42"
+                  alt="Mit Logo"
                   className="horizon-monogram-img"
                 />
                 <div className="horizon-monogram-ambient" />
@@ -270,7 +246,6 @@ export function Navbar({ customLogoSrc = "/Logo.webp" }) {
               className={`horizon-hamburger ${isOpen ? "open" : ""}`}
               aria-label="Toggle Navigation Menu"
               aria-expanded={isOpen}
-              aria-controls="mobile-navigation-drawer"
             >
               <div className="hamburger-line line-1" />
               <div className="hamburger-line line-2" />
@@ -290,14 +265,10 @@ export function Navbar({ customLogoSrc = "/Logo.webp" }) {
             className="horizon-mobile-overlay"
           >
             {/* Backdrop Blur Layer */}
-            <div className="horizon-mobile-backdrop" aria-hidden="true" onClick={() => setIsOpen(false)} />
+            <div className="horizon-mobile-backdrop" onClick={() => setIsOpen(false)} />
 
             {/* Drawer Container */}
             <motion.div
-              id="mobile-navigation-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation menu"
               initial={{ y: -40, opacity: 0, scale: 0.98 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: -30, opacity: 0, scale: 0.98 }}
@@ -308,7 +279,7 @@ export function Navbar({ customLogoSrc = "/Logo.webp" }) {
               <div className="mobile-drawer-header">
                 <div className="mobile-drawer-brand">
                   <div className="horizon-monogram-frame small">
-                    <img src={customLogoSrc} alt="" width="36" height="36" className="horizon-monogram-img" />
+                    <img src={customLogoSrc} alt="Logo" className="horizon-monogram-img" />
                   </div>
                   <div>
                     <div className="horizon-name" style={{ fontSize: '0.95rem' }}>MIT CHADOTARA</div>

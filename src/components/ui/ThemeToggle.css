@@ -18,13 +18,18 @@
 
 /* Dark mode hover style needs to be handled via global class or js, 
    but since useTheme toggles .dark on html, we can use .dark selector */
+:global(.dark) .theme-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Local fallback if :global isn't supported by build tool or just use normal cascade if included in app */
 .dark .theme-toggle-btn:hover {
     background-color: rgba(255, 255, 255, 0.1);
 }
 
 .theme-toggle-btn:focus {
     outline: none;
-    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.2);
+    box-shadow: 0 0 0 2px hsla(var(--primary), 0.2);
 }
 
 .theme-icon {

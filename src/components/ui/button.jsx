@@ -3,32 +3,30 @@ import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import "./button.css"
 
-const Button = React.forwardRef(
-  ({ className, variant = "default", size = "default", asChild = false, children, ...props }, ref) => {
-    const classes = cn("btn", `btn-${variant}`, `btn-size-${size}`, className)
+const Button = React.forwardRef(({ className, variant = "default", size = "default", asChild = false, children, ...props }, ref) => {
+    const Comp = asChild ? motion.slot : motion.button
 
-    // Render the child element itself instead of an HTML <slot> wrapper.
-    if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children, {
-        ref,
-        ...props,
-        className: cn(classes, children.props.className),
-      })
-    }
+    // Map variants to CSS classes
+    const variantClass = `btn-${variant}`
+    const sizeClass = `btn-size-${size}`
 
     return (
-      <motion.button
-        ref={ref}
-        className={classes}
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.97 }}
-        {...props}
-      >
-        {children}
-      </motion.button>
+        <Comp
+            className={cn(
+                "btn",
+                variantClass,
+                sizeClass,
+                className
+            )}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            ref={ref}
+            {...props}
+        >
+            {children}
+        </Comp>
     )
-  }
-)
+})
 Button.displayName = "Button"
 
 export { Button }

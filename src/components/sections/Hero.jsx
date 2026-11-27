@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Download, Github, Linkedin, Mail, Instagram, Phone } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin, Mail, Instagram, Phone, Sparkles } from "lucide-react";
 import { useLenis } from 'lenis/react';
 import { Magnetic } from "@/components/ui/Magnetic";
 import resumeFile from "../../../Doc/Final_Resume.pdf";
@@ -41,22 +41,23 @@ export function Hero() {
         }
     };
 
-    // Transform-only entrance: text is painted immediately, so LCP is not
-    // delayed by an opacity:0 initial state on above-the-fold content.
     const containerVariants = {
-        hidden: {},
+        hidden: { opacity: 0 },
         visible: {
+            opacity: 1,
             transition: {
-                staggerChildren: 0.07,
-                delayChildren: 0.05
+                staggerChildren: 0.1,
+                delayChildren: 0.1
             }
         }
     };
 
     const itemVariants = {
-        hidden: { y: 18 },
+        hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
         visible: {
+            opacity: 1,
             y: 0,
+            filter: "blur(0px)",
             transition: {
                 duration: 0.6,
                 ease: [0.22, 1, 0.36, 1]
@@ -102,7 +103,7 @@ export function Hero() {
                         <Magnetic>
                             <Button
                                 variant="default"
-                                className="hero-btn hero-btn-primary"
+                                className="h-12 px-7 rounded-full text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-105"
                                 onClick={handleScrollToProjects}
                             >
                                 View Projects
@@ -111,11 +112,11 @@ export function Hero() {
                         <Magnetic>
                             <Button
                                 variant="outline"
-                                className="hero-btn hero-btn-outline"
+                                className="h-12 px-7 rounded-full text-sm font-semibold border-border hover:bg-secondary/50 transition-all duration-300"
                                 asChild
                             >
                                 <a href={resumeFile} download="Mit_Chadotara_Resume.pdf">
-                                    <Download className="hero-btn-icon" />
+                                    <Download className="w-4 h-4 mr-2" />
                                     Download Resume
                                 </a>
                             </Button>
@@ -125,19 +126,19 @@ export function Hero() {
                     {/* Social Channels */}
                     <motion.div variants={itemVariants} className="hero-socials">
                         {[
-                            { Icon: Github, href: "https://github.com/MeetPrajapati4", label: "GitHub" },
-                            { Icon: Linkedin, href: "https://www.linkedin.com/in/chadotara-mit-0412004md", label: "LinkedIn" },
-                            { Icon: Instagram, href: "https://www.instagram.com/mit_chadotara_412", label: "Instagram" },
-                            { Icon: Phone, href: "https://wa.me/919023614970", label: "WhatsApp" },
-                            { Icon: Mail, href: "mailto:mitchadotara412@gmail.com", label: "Email" }
+                            { Icon: Github, href: "https://github.com/MeetPrajapati4" },
+                            { Icon: Linkedin, href: "https://www.linkedin.com/in/chadotara-mit-0412004md" },
+                            { Icon: Instagram, href: "https://www.instagram.com/mit_chadotara_412" },
+                            { Icon: Phone, href: "https://wa.me/919023614970" },
+                            { Icon: Mail, href: "mailto:mitchadotara412@gmail.com" }
                         ].map((social, i) => (
-                            <Magnetic key={social.label}>
+                            <Magnetic key={i}>
                                 <a
                                     href={social.href}
-                                    target={social.href.startsWith("http") ? "_blank" : undefined}
-                                    rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="social-link"
-                                    aria-label={social.label}
+                                    aria-label="Social Link"
                                 >
                                     <social.Icon size={20} />
                                 </a>

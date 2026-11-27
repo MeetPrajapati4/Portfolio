@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react"
+import React, { useState, useEffect } from "react"
 import { Navbar } from "@/components/sections/Navbar"
 import { Hero } from "@/components/sections/Hero"
 import { CurvedImageRibbon } from "@/components/3d/CurvedImageRibbon"
@@ -9,7 +9,6 @@ import { Experience } from "@/components/sections/Experience"
 import { Contact } from "@/components/sections/Contact"
 import { Footer } from "@/components/sections/Footer"
 import { useTheme } from "@/hooks/useTheme"
-import { useDeviceTier } from "@/hooks/useDeviceTier"
 import { SmoothScroll } from "@/components/ui/SmoothScroll"
 import { ScrollToTop } from "@/components/ui/ScrollToTop"
 import { MagneticCursor } from "@/components/ui/MagneticCursor"
@@ -20,13 +19,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import "./App.css"
 
 export function App() {
-  const { allowHeavy3D, allowLoader } = useDeviceTier()
-  const [loading, setLoading] = useState(allowLoader)
+  const [loading, setLoading] = useState(true)
 
   // Initialize dark theme system
   useTheme()
-
-  const handleLoaderComplete = useCallback(() => setLoading(false), [])
 
   // Prevent scroll during loader sequence and refresh layout on finish
   useEffect(() => {
@@ -35,7 +31,9 @@ export function App() {
       window.scrollTo(0, 0)
     } else {
       document.body.style.overflow = ""
-      const timer = setTimeout(() => ScrollTrigger.refresh(), 300)
+      const timer = setTimeout(() => {
+        ScrollTrigger.refresh()
+      }, 700)
       return () => clearTimeout(timer)
     }
     return () => {
@@ -45,31 +43,44 @@ export function App() {
 
   return (
     <>
-      {/* Signature WebGL background — desktop / high-tier only */}
-      {allowHeavy3D && <TubesCursor />}
+      {/* Signature 3D Interactive Tubes Cursor Background */}
+      <TubesCursor />
 
-      {/* Magnetic proximity cursor — fine-pointer devices only */}
-      {allowHeavy3D && <MagneticCursor />}
+      {/* Magnetic Interactive Proximity Cursor with GSAP quickTo */}
+      <MagneticCursor />
 
-      {/* Fast editorial intro — capability gated */}
+      {/* Editorial Intro Kinetic Loader */}
       <AnimatePresence mode="wait">
-        {loading && <Loader onComplete={handleLoaderComplete} />}
+        {loading && <Loader onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
-      {/* Global scroll indicator */}
+      {/* Global Scroll Indicators */}
       <ScrollToTop />
 
-      {/* Unified Lenis + GSAP smooth scroll context */}
-      <div className="app-container">
+      {/* Unified Lenis + GSAP Smooth Scroll Context */}
+      <div className="app-container" style={{ position: 'relative', zIndex: 1 }}>
         <SmoothScroll>
           <Navbar />
           <main id="main-content">
+            {/* Hero Section */}
             <Hero />
+
+            {/* Screen-Covering 3D Spatial Gallery with Top-to-Bottom Photo Scrub */}
             <CurvedImageRibbon />
+
+            {/* About Section */}
             <About />
+
+            {/* Orbiting 3D Tech-Stack Sphere with Inertia Drag */}
             <Skills />
+
+            {/* 3D Tilt Project Cards with 180° Flip Architecture Telemetry */}
             <Projects />
+
+            {/* Journey Timeline */}
             <Experience />
+
+            {/* Contact & Social Dock */}
             <Contact />
           </main>
           <Footer />

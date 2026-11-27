@@ -1,8 +1,0 @@
-# Mit Chadotara
-
-Full-Stack Developer and AI Engineer specializing in high-performance web applications, multimodal AI systems and interactive 3D interfaces.
-
-- [Portfolio](https://mitchadotara.com/)
-- [Resume](https://mitchadotara.com/Final_Resume.pdf)
-- [GitHub](https://github.com/MeetPrajapati4)
-- [LinkedIn](https://www.linkedin.com/in/chadotara-mit-0412004md)

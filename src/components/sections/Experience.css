@@ -2,7 +2,7 @@
     padding-top: 6rem;
     /* py-24 */
     padding-bottom: 6rem;
-    background-color: hsl(var(--secondary) / 0.1);
+    background-color: hsla(var(--secondary), 0.1);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -148,7 +148,7 @@
     /* p-6 */
     border-radius: 0.75rem;
     /* rounded-xl */
-    border: 1px solid hsl(var(--border) / 0.5);
+    border: 1px solid hsla(var(--border), 0.5);
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     /* shadow-sm */
     position: relative;
