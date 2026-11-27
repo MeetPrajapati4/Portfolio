@@ -1,67 +1,51 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import './SpotlightCard.css';
 
 /**
- * SpotlightCard (ReactBits Component)
- * 
- * Interactive card with a cursor-following radial gradient spotlight.
- * Creates an ultra-premium glassmorphic illuminated effect on hover.
+ * Spotlight card with zero React state on mousemove.
+ * Pointer coordinates are written as CSS custom properties on the element,
+ * so the browser composites the gradient without re-rendering React.
  */
 export function SpotlightCard({
   children,
   className = '',
   spotlightColor = 'rgba(0, 242, 255, 0.18)',
   borderColor = 'rgba(0, 242, 255, 0.45)',
+  style,
   ...props
 }) {
   const cardRef = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setPosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
   };
 
-  const handleMouseEnter = () => setOpacity(1);
-  const handleMouseLeave = () => setOpacity(0);
+  const setOpacity = (value) => cardRef.current?.style.setProperty('--spot-opacity', value);
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onMouseEnter={() => setOpacity('1')}
+      onMouseLeave={() => setOpacity('0')}
       className={`spotlight-card ${className}`}
+      style={{
+        '--spot-color': spotlightColor,
+        '--spot-border': borderColor,
+        '--spot-x': '50%',
+        '--spot-y': '50%',
+        '--spot-opacity': '0',
+        ...style,
+      }}
       {...props}
     >
-      {/* Background Spotlight */}
-      <div
-        className="spotlight-overlay"
-        style={{
-          opacity,
-          background: `radial-gradient(circle 320px at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 70%)`,
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Border Spotlight */}
-      <div
-        className="spotlight-border"
-        style={{
-          opacity,
-          background: `radial-gradient(circle 280px at ${position.x}px ${position.y}px, ${borderColor}, transparent 60%)`,
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="spotlight-content">
-        {children}
-      </div>
+      <div className="spotlight-overlay" aria-hidden="true" />
+      <div className="spotlight-border" aria-hidden="true" />
+      <div className="spotlight-content">{children}</div>
     </div>
   );
 }

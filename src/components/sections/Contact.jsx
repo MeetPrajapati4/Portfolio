@@ -49,8 +49,8 @@ export function Contact() {
                     {/* Left Column: Social Dock & Info */}
                     <div className="contact-info-wrapper">
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
+                            initial={{ y: 20 }}
+                            whileInView={{ y: 0 }}
                             transition={{ duration: 0.5 }}
                             viewport={{ once: true }}
                             className="contact-status-card glass-card"
@@ -74,29 +74,51 @@ export function Contact() {
                                     { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/mit_chadotara_412", color: "#E4405F" },
                                     { icon: Phone, label: "WhatsApp", href: "https://wa.me/919023614970", color: "#25D366" },
                                     { icon: MapPin, label: "Location", href: null, color: "#F59E0B" }
-                                ].map((item, idx) => (
-                                    <motion.a
-                                        key={idx}
-                                        href={item.href}
-                                        target={item.href ? "_blank" : undefined}
-                                        rel="noopener noreferrer"
-                                        className="social-dock-item glass"
-                                        whileHover={{ y: -5, scale: 1.1 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        style={{ "--hover-color": item.color }}
-                                    >
-                                        <item.icon className="social-icon" />
-                                        <span className="tooltip">{item.label}</span>
-                                    </motion.a>
-                                ))}
+                                ].map((item) => {
+                                    const content = (
+                                        <>
+                                            <item.icon className="social-icon" aria-hidden="true" />
+                                            <span className="tooltip" role="tooltip">{item.label}</span>
+                                            <span className="sr-only">{item.label}</span>
+                                        </>
+                                    );
+                                    const shared = {
+                                        key: item.label,
+                                        className: "social-dock-item glass",
+                                        style: { "--hover-color": item.color },
+                                    };
+
+                                    if (!item.href) {
+                                        return (
+                                            <span {...shared} aria-label={item.label}>
+                                                {content}
+                                            </span>
+                                        );
+                                    }
+
+                                    const external = item.href.startsWith("http");
+                                    return (
+                                        <motion.a
+                                            {...shared}
+                                            href={item.href}
+                                            target={external ? "_blank" : undefined}
+                                            rel={external ? "noopener noreferrer" : undefined}
+                                            aria-label={item.label}
+                                            whileHover={{ y: -5, scale: 1.08 }}
+                                            whileTap={{ scale: 0.95 }}
+                                        >
+                                            {content}
+                                        </motion.a>
+                                    );
+                                })}
                             </div>
                         </div>
                     </div>
 
                     {/* Right Column: Form */}
                     <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ x: 20 }}
+                        whileInView={{ x: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                         viewport={{ once: true }}
                         className="contact-form-wrapper"
@@ -106,10 +128,12 @@ export function Contact() {
                             <form className="contact-form" onSubmit={onSubmit}>
                                 <div className="contact-form-grid">
                                     <div className="contact-field-group">
-                                        <label className="contact-label">Name</label>
+                                        <label htmlFor="contact-name" className="contact-label">Name</label>
                                         <input
+                                            id="contact-name"
                                             type="text"
                                             name="name"
+                                            autoComplete="name"
                                             required
                                             className="contact-input glass-input"
                                             placeholder="John Doe"
@@ -117,10 +141,12 @@ export function Contact() {
                                     </div>
 
                                     <div className="contact-field-group">
-                                        <label className="contact-label">Email</label>
+                                        <label htmlFor="contact-email" className="contact-label">Email</label>
                                         <input
+                                            id="contact-email"
                                             type="email"
                                             name="email"
+                                            autoComplete="email"
                                             required
                                             className="contact-input glass-input"
                                             placeholder="john@example.com"
@@ -129,8 +155,9 @@ export function Contact() {
                                 </div>
 
                                 <div className="contact-field-group">
-                                    <label className="contact-label">Message</label>
+                                    <label htmlFor="contact-message" className="contact-label">Message</label>
                                     <textarea
+                                        id="contact-message"
                                         name="message"
                                         rows={5}
                                         required
@@ -143,11 +170,9 @@ export function Contact() {
                                     <Send className="h-4 w-4" /> Send Message
                                 </Button>
 
-                                {result && (
-                                    <p className="contact-result-text">
-                                        {result}
-                                    </p>
-                                )}
+                                <p className="contact-result-text" role="status" aria-live="polite">
+                                    {result}
+                                </p>
                             </form>
                         </div>
                     </motion.div>

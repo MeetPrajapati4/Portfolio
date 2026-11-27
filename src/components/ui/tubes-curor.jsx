@@ -28,7 +28,9 @@ function TubesCursorInternal() {
     }, []);
 
     useEffect(() => {
-        if (isInitialized.current || !canvasRef.current) return;
+        if (!canvasRef.current) return;
+        let disposed = false;
+        let sweepInterval = null;
 
         const loadAndInit = async () => {
             try {
@@ -36,12 +38,12 @@ function TubesCursorInternal() {
                 const module = await import('threejs-components/build/cursors/tubes1.min.js');
                 const TubesCursor1 = module.default;
 
-                if (canvasRef.current && !isInitialized.current) {
+                if (canvasRef.current && !disposed && !isInitialized.current) {
                     isInitialized.current = true;
 
                     const app = TubesCursor1(canvasRef.current, {
                         tubes: {
-                            count: 20,
+                            count: 10,
                             radius: 0.02,
                             colors: palette.tubes,
                             lights: {
@@ -66,9 +68,9 @@ function TubesCursorInternal() {
                     ];
 
                     let i = 0;
-                    const interval = setInterval(() => {
-                        if (i >= points.length) {
-                            clearInterval(interval);
+                    sweepInterval = setInterval(() => {
+                        if (disposed || i >= points.length) {
+                            clearInterval(sweepInterval);
                             return;
                         }
                         const point = points[i];
@@ -85,11 +87,13 @@ function TubesCursorInternal() {
             }
         };
 
-        // Delay to ensure DOM is ready
-        const timer = setTimeout(loadAndInit, 150);
+        // Let first paint and the intro finish before loading the WebGL chunk
+        const timer = setTimeout(loadAndInit, 900);
 
         return () => {
+            disposed = true;
             clearTimeout(timer);
+            if (sweepInterval) clearInterval(sweepInterval);
             if (appRef.current && typeof appRef.current.dispose === 'function') {
                 try {
                     appRef.current.dispose();

@@ -240,7 +240,7 @@
   justify-content: center;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1180px) {
   .horizon-nav-rail {
     display: flex;
   }
@@ -277,8 +277,14 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
   font-weight: 500;
-  color: rgba(148, 163, 184, 0.6);
+  color: rgba(203, 213, 225, 0.85);
   transition: color 0.2s ease;
+}
+
+.nav-label,
+.nav-index-tag {
+  position: relative;
+  z-index: 1;
 }
 
 .nav-label {
@@ -315,7 +321,7 @@
     0 0 16px rgba(0, 242, 255, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
   border-radius: 8px;
-  z-index: -1;
+  z-index: 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -356,7 +362,7 @@
   user-select: none;
 }
 
-@media (min-width: 1140px) {
+@media (min-width: 1320px) {
   .horizon-telemetry-pill {
     display: inline-flex;
   }
@@ -498,7 +504,7 @@
   transform: translateY(-4px) rotate(-45deg);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1180px) {
   .horizon-hamburger {
     display: none;
   }
@@ -527,6 +533,10 @@
 .horizon-mobile-drawer {
   position: relative;
   z-index: 10;
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   background: rgba(10, 15, 30, 0.94);
   border: 1px solid rgba(0, 242, 255, 0.25);
   border-radius: 24px;
@@ -706,4 +716,64 @@
   background: rgba(0, 242, 255, 0.15);
   border-color: rgba(0, 242, 255, 0.4);
   color: var(--horizon-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   Compact screens: keep the command bar inside the viewport
+   -------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .horizon-navbar-root {
+    padding: 0.85rem 0.9rem 0.4rem;
+  }
+
+  .horizon-navbar-inner {
+    gap: 0.6rem;
+    padding: 0.5rem 0.6rem 0.5rem 0.7rem;
+    border-radius: 16px;
+  }
+
+  .horizon-identity-meta {
+    display: none;
+  }
+
+  .horizon-brand-link {
+    gap: 0;
+  }
+
+  .horizon-monogram-frame {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .horizon-action-col {
+    gap: 0.45rem;
+    margin-left: auto;
+  }
+
+  .horizon-cta-action {
+    display: none;
+  }
+
+  .horizon-hamburger {
+    width: 38px;
+    height: 38px;
+  }
+
+  .horizon-mobile-overlay {
+    padding: 0.75rem;
+  }
+
+  .horizon-mobile-drawer {
+    padding: 1.15rem;
+    border-radius: 20px;
+  }
+
+  .mobile-nav-row {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .mobile-secondary-row {
+    flex-wrap: wrap;
+  }
 }

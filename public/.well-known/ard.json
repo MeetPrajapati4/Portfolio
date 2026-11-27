@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:mitchadotara:portfolio:home",
+      "displayName": "Mit Chadotara Portfolio",
+      "type": "text/html",
+      "url": "https://mitchadotara.com/",
+      "description": "Portfolio of Mit Chadotara, Full-Stack and AI Engineer.",
+      "representativeQueries": [
+        "Mit Chadotara portfolio",
+        "Full-stack AI engineer projects"
+      ]
+    },
+    {
+      "identifier": "urn:air:mitchadotara:portfolio:resume",
+      "displayName": "Mit Chadotara Resume",
+      "type": "application/pdf",
+      "url": "https://mitchadotara.com/Final_Resume.pdf",
+      "description": "Resume PDF for Mit Chadotara.",
+      "representativeQueries": [
+        "Mit Chadotara resume",
+        "Full-stack developer CV"
+      ]
+    }
+  ]
+}

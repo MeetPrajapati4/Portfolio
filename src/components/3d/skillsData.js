@@ -1,0 +1,16 @@
+export const SKILLS = [
+  { name: 'React', color: '#61dafb', category: 'Frontend' },
+  { name: 'Next.js', color: '#ffffff', category: 'Fullstack' },
+  { name: 'TypeScript', color: '#3178c6', category: 'Languages' },
+  { name: 'JavaScript', color: '#f7df1e', category: 'Languages' },
+  { name: 'GenAI / Gemini', color: '#ba9eff', category: 'AI' },
+  { name: 'Node.js', color: '#68a063', category: 'Backend' },
+  { name: 'Three.js', color: '#00f2ff', category: '3D/WebGL' },
+  { name: 'GSAP', color: '#88ce02', category: 'Animation' },
+  { name: 'TailwindCSS', color: '#38bdf8', category: 'Styling' },
+  { name: 'MySQL', color: '#00758f', category: 'Database' },
+  { name: 'Python', color: '#ffd43b', category: 'AI/Languages' },
+  { name: 'PHP', color: '#777bb4', category: 'Backend' },
+  { name: 'UI/UX Design', color: '#ff6b6b', category: 'Design' },
+  { name: 'Git & GitHub', color: '#f05032', category: 'Tools' },
+];

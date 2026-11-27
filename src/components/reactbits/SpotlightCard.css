@@ -19,6 +19,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(circle 320px at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-color, rgba(0, 242, 255, 0.18)), transparent 70%);
   transition: opacity 0.35s ease;
   z-index: 1;
 }
@@ -28,6 +30,8 @@
   inset: -1px;
   border-radius: inherit;
   pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(circle 280px at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-border, rgba(0, 242, 255, 0.45)), transparent 60%);
   transition: opacity 0.35s ease;
   z-index: 2;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
